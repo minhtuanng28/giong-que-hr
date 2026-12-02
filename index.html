@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Giọng Quê HR</title>
-<meta name="description" content="Giọng Quê HR viết lại email tin xấu của phòng Nhân sự theo giọng miền Trung, kèm voice note đọc sẵn.">
+<meta name="description" content="Giọng Quê HR viết lại email tin xấu của phòng Nhân sự theo giọng quê miền Trung, Nam, Tây, Bắc, kèm voice note MP3 gửi thẳng qua Zalo.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Giọng Quê HR: tin xấu, nói bằng giọng quê nhà">
-<meta property="og:description" content="Gửi email cho nghỉ việc bằng giọng quê nhân viên, kèm voice note đọc sẵn. Hiện hỗ trợ miền Trung.">
-<meta property="og:image" content="https://taolaolab.com/giong-que-hr/og.png">
+<meta property="og:description" content="Gửi email cho nghỉ việc bằng giọng quê nhân viên, kèm voice note MP3. Hỗ trợ miền Trung, Nam, Tây, Bắc.">
+<meta property="og:image" content="https://minhtuanng28.github.io/giong-que-hr/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:url" content="https://taolaolab.com/giong-que-hr/">
+<meta property="og:url" content="https://minhtuanng28.github.io/giong-que-hr/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -175,6 +175,19 @@ select { appearance: auto; }
 .attach { display: inline-flex; align-items: center; gap: 10px; border: 1px solid var(--line-2); border-radius: 10px; padding: 7px 14px 7px 7px; background: var(--surface); color: var(--ink); font: 600 0.86rem/1.3 var(--font-ui); cursor: pointer; text-align: left; }
 .attach:hover:not(:disabled) { border-color: var(--ink-2); }
 .attach:disabled { cursor: default; opacity: 0.55; }
+.vbar { display: grid; gap: 10px; margin-top: 14px; padding: 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.vrow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font: 600 0.86rem var(--font-ui); }
+.vrow select, .vset input, .vset select { font: 500 16px var(--font-ui); padding: 8px 10px; border: 1px solid var(--line-2); border-radius: 8px; background: var(--bg); color: var(--ink); min-width: 0; }
+.vrow select { flex: 1; }
+.vbtns { display: flex; flex-wrap: wrap; gap: 8px; }
+.vbtns > * { min-height: 40px; }
+.vmsg { margin: 0; font: 500 0.84rem/1.45 var(--font-ui); color: var(--muted); min-height: 1.2em; }
+.vmsg.err { color: var(--bad); }
+.vset summary { cursor: pointer; font: 600 0.84rem var(--font-ui); color: var(--ink-2); }
+.vset-body { display: grid; gap: 8px; padding-top: 10px; }
+.vset-body p { margin: 0; font-size: 0.82rem; color: var(--muted); }
+.vset-body .speed { display: flex; gap: 8px; align-items: center; font-size: 0.86rem; }
+.vset-body .btn { justify-self: start; }
 .attach small { font: 400 0.72rem var(--font-mono); color: var(--muted); }
 .attach .ico { width: 32px; height: 32px; border-radius: 8px; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; flex: none; }
 .attach .ico svg { width: 15px; height: 15px; }
@@ -395,7 +408,7 @@ footer { border-top: 1px solid var(--line); background: var(--bg-2); padding: 56
       </div>
       <ul class="facts">
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>Hỗ trợ: <b>Miền Trung</b></span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>Miền Bắc, Miền Nam: <b>gói Enterprise</b></span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>Trung, Nam, Tây, Bắc: <b>đủ cả bốn</b></span></li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>Học từ <b>7.197</b> câu miền Trung</span></li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>Chạy trên máy bạn, <b>không gửi email thật</b></span></li>
       </ul>
@@ -420,9 +433,10 @@ footer { border-top: 1px solid var(--line); background: var(--bg-2); padding: 56
             <div class="field">
               <label for="to">Gửi tới</label>
               <select id="to">
-                <option>Nhân viên quê miền Trung</option>
-                <option disabled>Nhân viên quê miền Bắc (gói Enterprise)</option>
-                <option disabled>Nhân viên quê miền Nam (gói Enterprise)</option>
+                <option value="trung">Nhân viên quê miền Trung</option>
+                <option value="nam">Nhân viên quê miền Nam</option>
+                <option value="tay">Nhân viên quê miền Tây</option>
+                <option value="bac">Nhân viên quê miền Bắc</option>
               </select>
             </div>
             <div class="field">
@@ -440,11 +454,11 @@ footer { border-top: 1px solid var(--line); background: var(--bg-2); padding: 56
           </div>
 
           <div class="pane preview" aria-live="polite">
-            <div class="pane-title"><h3>Email nhân viên sẽ nhận</h3><span>Giọng miền Trung</span></div>
+            <div class="pane-title"><h3>Email nhân viên sẽ nhận</h3><span id="dTag">Giọng miền Trung</span></div>
             <div class="mail">
               <div class="head">
                 <span>Từ: <b>Phòng Nhân sự</b> &lt;nhansu@congty.example&gt;</span>
-                <span>Tới: <b>Nhân viên quê miền Trung</b></span>
+                <span>Tới: <b id="toName">Nhân viên quê miền Trung</b></span>
                 <div class="subj" id="pSubj"></div>
               </div>
               <div class="body" id="pBody"></div>
@@ -456,12 +470,36 @@ footer { border-top: 1px solid var(--line); background: var(--bg-2); padding: 56
                 <span class="send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Đã lên lịch gửi: 17:00 thứ Sáu</span>
               </div>
             </div>
+            <div class="vbar" id="vbar">
+              <div class="vrow">
+                <label for="voice">Giọng đọc</label>
+                <select id="voice"></select>
+              </div>
+              <div class="vbtns">
+                <button class="ghost" id="vPlay" type="button">Nghe</button>
+                <button class="ghost" id="vMp3" type="button">Tải MP3</button>
+                <button class="btn sm" id="vShare" type="button">Gửi qua Zalo</button>
+                <button class="ghost" id="vLink" type="button">Copy link nghe</button>
+              </div>
+              <p class="vmsg" id="vMsg" aria-live="polite"></p>
+              <details class="vset" id="vSet">
+                <summary>Cài đặt giọng đọc Zalo AI</summary>
+                <div class="vset-body">
+                  <p>Cách 1 (nên dùng): địa chỉ Cloudflare Worker, dựng theo <a href="https://github.com/minhtuanng28/giong-que-hr/blob/main/worker/HUONG-DAN.md" target="_blank" rel="noopener">hướng dẫn 5 phút</a>. Có Worker thì mới có link nghe trực tiếp.</p>
+                  <input type="url" id="sWorker" placeholder="https://giong-que-tts.ten-ban.workers.dev" spellcheck="false">
+                  <p>Cách 2: API key Zalo AI (lấy ở zalo.ai). Chỉ lưu trên máy này, có thể bị Zalo chặn khi gọi thẳng từ trình duyệt.</p>
+                  <input type="password" id="sKey" placeholder="API key Zalo AI" autocomplete="off" spellcheck="false">
+                  <label class="speed">Tốc độ đọc <select id="sSpeed"><option value="0.9">Chậm</option><option value="1" selected>Vừa</option><option value="1.1">Nhanh</option></select></label>
+                  <button class="btn sm" id="sSave" type="button">Lưu</button>
+                </div>
+              </details>
+            </div>
             <div class="stats">
               <div class="stat"><b id="sWords">–</b><span>chữ đã bản địa hoá</span></div>
               <div class="stat"><b id="sEmp">–</b><span>mức thông cảm dự kiến</span></div>
               <div class="stat"><b id="sSue">–</b><span>khả năng nhân viên khiếu nại</span></div>
             </div>
-            <p class="note">Chỉ số do phòng Nhân sự tự chấm. Rê chuột (hoặc chạm) vào chữ tô vàng để xem nghĩa. Voice note chỉ có ở email mẫu: máy đọc chạy bằng Python, chưa nhét vừa trình duyệt.</p>
+            <p class="note">Chỉ số do phòng Nhân sự tự chấm. Rê chuột (hoặc chạm) vào chữ tô vàng để xem nghĩa. Giọng Quang Sơn chỉ có ở email mẫu miền Trung; các giọng còn lại đọc bằng Zalo AI cho mọi email. Miền Tây = model miền Nam cộng lớp từ địa phương.</p>
           </div>
         </div>
       </div>
@@ -735,8 +773,10 @@ document.getElementById("sales").addEventListener("click", () => {
 });
 </script>
 
+<script src="config.js"></script>
 <script type="module">
 import * as ort from "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0/dist/ort.wasm.bundle.min.mjs";
+import * as GD from "./giong-doc.js";
 
 const MODEL = "model/", ORT = "ort/";
 const $ = (id) => document.getElementById(id);
@@ -838,7 +878,17 @@ const GLOSS = { ni: "này / nay", "rứa": "vậy", chi: "gì", "mô": "đâu / 
   "gấy": "gái", "tề": "kìa", "nác": "nước", "mệ": "bà", "túi": "tối", "trốc": "đầu", "vô": "vào", "bơ": "nên", "sèm": "thèm",
   "mướt": "ướt", "dừ": "giờ (bây giờ)", "chừ": "giờ (bây giờ)", "nỏ": "không", "ả": "cô ấy", "cổ": "cô ấy", "ổng": "ông ấy",
   "bả": "bà ấy", "lạo": "ông ấy", "đó": "đấy", "tê": "kia", "hi": "nhé", "nha": "nhé", "coi": "xem", "đem": "mang", "bui": "vui (?)",
-  "xía": "thân (?)", "đạ": "đã", "nghe": "nhé", "hột": "trân / trưởng (?)", "rọng": "ruộng" };
+  "xía": "thân (?)", "đạ": "đã", "nghe": "nhé", "hột": "trân / trưởng (?)", "rọng": "ruộng", ...GD.GLOSS_EXTRA };
+
+// Bốn miền. Trung, Nam, Bắc là đầu ra của model (tiền tố "miền …:"); Tây = miền Nam + lớp từ địa phương.
+let dialect = "trung";
+const DNAME = { trung: "miền Trung", nam: "miền Nam", tay: "miền Tây", bac: "miền Bắc" };
+const PREFIX = { trung: "miền trung", nam: "miền nam", bac: "miền bắc" };
+const DC = { trung: CACHE, nam: new Map(), bac: new Map() };
+let ALT = { nam: {}, bac: {} };
+fetch("mau-cac-mien.json").then((r) => r.ok ? r.json() : null).then((j) => { if (j) { ALT = j; if (dialect !== "trung") localize(); } }).catch(() => {});
+const base = () => (dialect === "tay" ? "nam" : dialect);
+const known = (l) => DC[base()].has(l) || ALT[base()]?.[l] !== undefined;
 
 // Giọng đọc làm sẵn (scripts/tts_mientrung.py): câu → file m4a
 let AUDIO = {};
@@ -851,17 +901,119 @@ function playNext() {
   if (!f) { playing = false; refreshPlay(); return; }
   player.src = f; player.play().catch(() => { playing = false; refreshPlay(); });
 }
-function playLines(ls) {
-  if (playing) { player.pause(); queue = []; playing = false; refreshPlay(); return; }
-  queue = ls.map((l) => AUDIO[l]); playing = true; refreshPlay(); playNext();
+function stopAll() {
+  player.pause(); queue = []; playing = false;
+  try { speechSynthesis.cancel(); } catch (e) {}
+  refreshPlay();
 }
+function playUrls(urls) { stopAll(); queue = urls.slice(); playing = true; refreshPlay(); playNext(); }
+
+// Giọng đọc + MP3 + chia sẻ
+$("voice").innerHTML = GD.VOICES.map((v) => `<option value="${v.id}">${esc(v.name)}</option>`).join("");
+const voice = () => GD.VOICES.find((v) => v.id === $("voice").value);
+const qsOk = () => dialect === "trung" && lines.length > 0 && lines.every((l) => AUDIO[l]);
+const msg = (t, err) => { $("vMsg").textContent = t; $("vMsg").classList.toggle("err", !!err); };
+const curTitle = () => $("pSubj").textContent.trim() || "Voice note";
+const fileName = () => `${GD.slug(curTitle())}-${dialect}.mp3`;
+const listenLink = (q) => new URL(`nghe.html?${new URLSearchParams(q)}`, location.href).href;
+const audioMemo = new Map();
+function setVoiceDefault() {
+  $("voice").value = GD.DEFAULT_VOICE[dialect];
+  refreshPlay();
+}
+async function getAudio() {
+  const v = voice();
+  if (!lines.length) throw new Error("Chưa có nội dung. Bấm Bản địa hoá trước.");
+  if (v.id === "web") throw new Error("Giọng có sẵn của máy chỉ để nghe thử, không xuất được file. Chọn giọng Zalo AI.");
+  if (v.id === "qs") {
+    if (!qsOk()) throw new Error("Giọng Quang Sơn chỉ có ở email mẫu miền Trung chưa sửa. Chọn một giọng Zalo AI để đọc email này.");
+    const files = lines.map((l) => AUDIO[l]), key = files.join("|");
+    if (!audioMemo.has(key)) {
+      const p = GD.clipsToMp3(files).then((blob) => ({ blob,
+        link: listenLink({ c: files.map((f) => f.replace(/^audio\//, "").replace(/\.m4a$/, "")).join(","), t: curTitle() }) }));
+      p.catch(() => audioMemo.delete(key));
+      audioMemo.set(key, p);
+    }
+    return audioMemo.get(key);
+  }
+  const r = await GD.zaloTTS(lines.join("\n"), v.speaker, { title: curTitle(), dialect: DNAME[dialect], voice: v.name });
+  return { blob: r.blob, link: r.id && r.worker ? listenLink({ id: r.id, w: r.worker }) : null };
+}
+let vBusy = false;
+async function act(label, fn) {
+  if (vBusy) return;
+  vBusy = true;
+  ["vPlay", "vMp3", "vShare", "vLink"].forEach((id) => ($(id).disabled = true));
+  msg(label);
+  try { await fn(); } catch (e) {
+    if (e.name === "AbortError") msg("");
+    else if (e.name === "NotAllowedError") msg("Đã tạo xong giọng đọc. Bấm “Gửi qua Zalo” thêm lần nữa để mở bảng chia sẻ.");
+    else { msg(e.message || String(e), true); if (e.needSetup) $("vSet").open = true; }
+  }
+  vBusy = false;
+  ["vPlay", "vMp3", "vShare", "vLink"].forEach((id) => ($(id).disabled = false));
+  refreshPlay();
+}
+function doPlay() {
+  if (playing) { stopAll(); msg(""); return; }
+  const v = voice();
+  if (v.id === "qs" && qsOk()) { playUrls(lines.map((l) => AUDIO[l])); return; }
+  if (v.id === "web") {
+    try {
+      const u = GD.speakPreview(lines.join(". "));
+      playing = true; refreshPlay(); u.onend = () => { playing = false; refreshPlay(); };
+      msg("Đang đọc bằng giọng có sẵn của máy (chỉ nghe thử).");
+    } catch (e) { msg(e.message, true); }
+    return;
+  }
+  act("Đang tạo giọng đọc…", async () => {
+    const { blob } = await getAudio();
+    playUrls([URL.createObjectURL(blob)]);
+    msg(`${v.name} đang đọc.`);
+  });
+}
+$("play").addEventListener("click", doPlay);
+$("vPlay").addEventListener("click", doPlay);
+$("voice").addEventListener("change", () => { stopAll(); msg(""); refreshPlay(); });
+$("vMp3").addEventListener("click", () => act("Đang xuất MP3…", async () => {
+  const { blob } = await getAudio();
+  GD.download(blob, fileName());
+  msg(`Đã tải ${fileName()} (${(blob.size / 1024).toFixed(0)} KB).`);
+}));
+$("vShare").addEventListener("click", () => act("Đang chuẩn bị file…", async () => {
+  const { blob, link } = await getAudio();
+  const how = await GD.share({ blob, name: fileName(), title: curTitle(), link });
+  if (how === "shared-file") msg("Đã mở bảng chia sẻ. Chọn Zalo rồi chọn người nhận.");
+  else if (how === "shared-link") msg("Đã chia sẻ link nghe trực tiếp.");
+  else msg(link ? "Máy tính không có bảng chia sẻ: đã tải MP3 và copy link nghe. Kéo file vào Zalo PC hoặc dán link." :
+    "Máy tính không có bảng chia sẻ: đã tải MP3. Kéo file vào cửa sổ chat Zalo PC để gửi.");
+}));
+$("vLink").addEventListener("click", () => act("Đang tạo link…", async () => {
+  const { link } = await getAudio();
+  if (!link) throw new Error("Link nghe trực tiếp cần Cloudflare Worker cho giọng Zalo AI. Mở “Cài đặt giọng đọc” để thêm.");
+  await navigator.clipboard.writeText(link).catch(() => { throw new Error(`Không copy được, link đây: ${link}`); });
+  msg("Đã copy link. Dán vào Zalo, người nhận bấm là nghe ngay, không phải tải gì.");
+}));
+{
+  const st = GD.getSettings();
+  let raw = {};
+  try { raw = JSON.parse(localStorage.getItem("gq-voice-settings") || "{}"); } catch (e) {}
+  $("sWorker").value = raw.workerUrl || (window.GQ_CONFIG || {}).workerUrl || "";
+  $("sKey").value = raw.apiKey || "";
+  $("sSpeed").value = String(st.speed);
+}
+$("sSave").addEventListener("click", () => {
+  GD.saveSettings({ workerUrl: $("sWorker").value.trim(), apiKey: $("sKey").value.trim(), speed: +$("sSpeed").value });
+  msg("Đã lưu cài đặt giọng đọc trên máy này.");
+  $("vSet").open = false;
+});
 function refreshPlay() {
-  const ok = lines.length > 0 && lines.every((l) => AUDIO[l]);
-  $("play").disabled = !ok;
-  $("playText").textContent = playing ? "Đang phát… (bấm để dừng)" : "voice_note.m4a";
-  $("playSub").textContent = ok ? "Quang Sơn đọc · bấm để nghe" : "Chỉ có ở email mẫu";
+  const v = voice(), ready = lines.length > 0;
+  $("play").disabled = !ready;
+  $("playText").textContent = playing ? "Đang phát… (bấm để dừng)" : "voice_note.mp3";
+  $("playSub").textContent = !ready ? "Chưa có nội dung" : v.id === "qs" && !qsOk() ? "Quang Sơn chỉ đọc email mẫu miền Trung" : `${v.name} · bấm để nghe`;
+  $("vPlay").textContent = playing ? "Dừng" : "Nghe";
 }
-$("play").addEventListener("click", () => playLines(lines));
 
 // Tô chữ đã đổi: chữ không nằm trong dãy con chung dài nhất với câu gốc
 const core = (t) => t.normalize("NFC").toLowerCase().replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, "");
@@ -906,18 +1058,23 @@ const tidy = (src, out) => {
   out = out.trim().replace(/^["“](.*)["”]$/, "$1").trim();
   return /^\p{Lu}/u.test(src) ? out.charAt(0).toUpperCase() + out.slice(1) : out;
 };
-async function convert(src) {
+async function convertD(src, d) {
   if (!src.trim()) return "";
-  if (CACHE.has(src)) return CACHE.get(src);
+  if (DC[d].has(src)) return DC[d].get(src);
+  if (ALT[d]?.[src] !== undefined) return ALT[d][src];
   if (!dec) return null;
-  const out = tidy(src, await translate(`miền trung: ${src}`));
-  CACHE.set(src, out);
+  const out = tidy(src, await translate(`${PREFIX[d]}: ${src}`));
+  DC[d].set(src, out);
   return out;
+}
+async function convert(src) {
+  const out = await convertD(src, base());
+  return dialect === "tay" && out ? GD.toTay(out) : out;
 }
 async function localize() {
   if (busy) return;
   const subj = $("subj").value.trim(), body = $("body").value.split("\n").map((l) => l.trim());
-  const need = [subj, ...body].filter((l) => l && !CACHE.has(l));
+  const need = [subj, ...body].filter((l) => l && !known(l));
   if (need.length && !dec) { $("stText").textContent = "Model chưa tải xong, đợi một chút rồi bấm lại."; return; }
   busy = true; $("go").disabled = true;
   if (need.length) $("pBody").style.opacity = 0.5;
@@ -935,6 +1092,8 @@ async function localize() {
     }).join("");
     changed += ds.changed; total += ds.total;
     lines = outs.filter(Boolean);
+    $("dTag").textContent = `Giọng ${DNAME[dialect]}`;
+    $("toName").textContent = `Nhân viên quê ${DNAME[dialect]}`;
     const pct = total ? changed / total : 0;
     $("sWords").textContent = changed;
     $("sEmp").textContent = `${Math.min(97, Math.round(58 + pct * 160))}%`;
@@ -944,10 +1103,11 @@ async function localize() {
   }
   $("pBody").style.opacity = 1;
   busy = false; $("go").disabled = false;
-  if (playing) { player.pause(); queue = []; playing = false; }
+  if (playing) stopAll();
   refreshPlay();
 }
 $("go").addEventListener("click", localize);
+$("to").addEventListener("change", () => { dialect = $("to").value; audioMemo.clear(); msg(""); setVoiceDefault(); localize(); });
 
 // Khách hàng nói gì (câu miền Trung là đầu ra của model; câu không có nghĩa đi kèm là tiếng phổ thông)
 const QUOTES = [
@@ -1137,6 +1297,6 @@ try {
   $("stText").textContent = `Không tải được model: ${err.message || err}. Email mẫu vẫn dùng được.`;
 }
 </script>
-<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4b843d825bb94f2c8eaba01b05ee044b"}'></script><!-- End Cloudflare Web Analytics -->
+
 </body>
 </html>

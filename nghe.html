@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bạn có một voice note từ Phòng Nhân sự</title>
+<meta name="description" content="Bấm để nghe voice note, đọc bằng giọng quê của bạn.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bạn có một voice note từ Phòng Nhân sự">
+<meta property="og:description" content="Bấm để nghe ngay, không cần tải về. Đọc bằng giọng quê của bạn.">
+<meta property="og:image" content="https://minhtuanng28.github.io/giong-que-hr/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&family=Source+Serif+4:opsz,wght@8..60,400&display=swap">
+<style>
+:root { --bg: #FAF8F5; --surface: #FFF; --ink: #1A1410; --muted: #6F665D; --line: #E7E1D8; --accent: #B3301C; --accent-ink: #FFF; --soft: #FBEBE5; color-scheme: light dark; }
+@media (prefers-color-scheme: dark) { :root { --bg: #0E0C0A; --surface: #1A1613; --ink: #F4EEE7; --muted: #A39888; --line: #2C2621; --accent: #F0866C; --accent-ink: #1A0E0A; --soft: #2C1913; } }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; min-height: 100svh; display: grid; place-items: center; background: var(--bg); color: var(--ink); font: 16px/1.55 "Be Vietnam Pro", system-ui, sans-serif; padding: 20px 16px; }
+.card { width: min(560px, 100%); background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: clamp(20px, 5vw, 32px); box-shadow: 0 24px 60px -28px rgba(26,20,16,.35); display: grid; gap: 18px; }
+.from { font-size: .86rem; color: var(--muted); }
+.from b { color: var(--ink); }
+h1 { margin: 0; font-size: clamp(1.3rem, 5vw, 1.7rem); line-height: 1.2; text-wrap: balance; }
+.player { display: flex; align-items: center; gap: 16px; padding: 14px; border-radius: 16px; background: var(--soft); }
+#pp { flex: none; width: 64px; height: 64px; border-radius: 50%; border: 0; background: var(--accent); color: var(--accent-ink); cursor: pointer; display: grid; place-items: center; }
+#pp:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+#pp svg { width: 28px; height: 28px; }
+.track { flex: 1; display: grid; gap: 8px; }
+.bar { height: 8px; border-radius: 99px; background: color-mix(in srgb, var(--accent) 20%, transparent); overflow: hidden; cursor: pointer; }
+.bar i { display: block; height: 100%; width: 0; background: var(--accent); }
+.meta { display: flex; justify-content: space-between; font-size: .8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.text { font: 400 1.05rem/1.6 "Source Serif 4", Georgia, serif; white-space: pre-line; border-left: 3px solid var(--line); padding-left: 14px; }
+.foot { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; font-size: .8rem; color: var(--muted); }
+.foot a { color: var(--accent); font-weight: 600; }
+.err { color: var(--accent); }
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="from">Từ <b>Phòng Nhân sự</b> · <span id="dia">giọng quê nhà</span></div>
+  <h1 id="title">Voice note</h1>
+  <div class="player">
+    <button id="pp" type="button" aria-label="Phát voice note"><svg id="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+    <div class="track">
+      <div class="bar" id="bar"><i id="fill"></i></div>
+      <div class="meta"><span id="cur">0:00</span><span id="dur">Bấm để nghe</span></div>
+    </div>
+  </div>
+  <div class="text" id="text"></div>
+  <div class="foot"><span>Sản phẩm châm biếm, không phải thư thật.</span><a href="./">Tạo voice note của bạn</a></div>
+</main>
+<script>
+{
+  const $ = (id) => document.getElementById(id);
+  const q = new URLSearchParams(location.search);
+  const audio = new Audio();
+  let list = [], idx = 0, durs = [];
+  const PLAY = '<path d="M8 5v14l11-7z"/>', PAUSE = '<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>';
+  const fmt = (s) => !isFinite(s) ? "0:00" : `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+  const setTitle = (t) => { if (t) { $("title").textContent = t; document.title = t; } };
+  const fail = (m) => { $("text").innerHTML = ""; const p = document.createElement("p"); p.className = "err"; p.textContent = m; $("text").appendChild(p); $("pp").disabled = true; };
+
+  async function init() {
+    if (q.get("id") && q.get("w")) {
+      const w = q.get("w").replace(/\/+$/, ""), id = q.get("id").replace(/[^a-z0-9]/gi, "");
+      if (!/^https:\/\//.test(w)) return fail("Link không hợp lệ.");
+      list = [`${w}/a/${id}.mp3`];
+      try {
+        const m = await (await fetch(`${w}/m/${id}`)).json();
+        setTitle(m.title);
+        $("text").textContent = m.text || "";
+        if (m.dialect) $("dia").textContent = `giọng ${m.dialect}`;
+      } catch (e) {}
+    } else if (q.get("c")) {
+      const names = q.get("c").split(",").map((s) => s.replace(/[^a-z0-9-]/gi, "")).filter(Boolean);
+      list = names.map((n) => `audio/${n}.m4a`);
+      setTitle(q.get("t"));
+      $("dia").textContent = "giọng miền Trung";
+      try {
+        const j = await (await fetch("audio.json")).json();
+        const rev = Object.fromEntries(Object.entries(j).map(([k, v]) => [v, k]));
+        $("text").textContent = list.map((f) => rev[f] || "").join("\n");
+      } catch (e) {}
+    } else return fail("Link này không có voice note nào.");
+  }
+  function load(i) { idx = i; audio.src = list[i]; }
+  audio.addEventListener("loadedmetadata", () => { durs[idx] = audio.duration; });
+  audio.addEventListener("timeupdate", () => {
+    const n = list.length, frac = (idx + (audio.duration ? audio.currentTime / audio.duration : 0)) / n;
+    $("fill").style.width = `${(frac * 100).toFixed(1)}%`;
+    $("cur").textContent = n > 1 ? `Đoạn ${idx + 1}/${n}` : fmt(audio.currentTime);
+    if (n === 1) $("dur").textContent = fmt(audio.duration);
+  });
+  audio.addEventListener("ended", () => {
+    if (idx + 1 < list.length) { load(idx + 1); audio.play(); } else { $("ic").innerHTML = PLAY; load(0); $("fill").style.width = "100%"; }
+  });
+  audio.addEventListener("play", () => { $("ic").innerHTML = PAUSE; $("pp").setAttribute("aria-label", "Tạm dừng"); });
+  audio.addEventListener("pause", () => { $("ic").innerHTML = PLAY; $("pp").setAttribute("aria-label", "Phát voice note"); });
+  audio.addEventListener("error", () => { if (list.length) fail("Không phát được file âm thanh. Có thể link đã hết hạn."); });
+  $("pp").addEventListener("click", () => {
+    if (!list.length) return;
+    if (!audio.src) load(0);
+    if (audio.paused) audio.play().catch(() => {}); else audio.pause();
+  });
+  $("bar").addEventListener("click", (e) => {
+    if (list.length !== 1 || !audio.duration) return;
+    const r = e.currentTarget.getBoundingClientRect();
+    audio.currentTime = ((e.clientX - r.left) / r.width) * audio.duration;
+  });
+  init();
+}
+</script>
+</body>
+</html>

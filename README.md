@@ -6,6 +6,23 @@ Nền tảng bản địa hoá tin xấu cho phòng Nhân sự. Viết lại ema
 
 **Môi trường production:** https://taolaolab.com/giong-que-hr/ (hoạt động 24/7, cao điểm 17:00 thứ Sáu)
 
+## Bản mở rộng (minhtuanng28)
+
+Web: https://minhtuanng28.github.io/giong-que-hr/
+
+- **Đủ bốn miền:** Trung, Nam, Bắc là đầu ra của cùng model (tiền tố `miền trung:` / `miền nam:` / `miền bắc:`). Miền Tây = miền Nam + lớp từ địa phương (`giong-doc.js`). Email mẫu đã dịch sẵn cho Nam và Bắc trong `mau-cac-mien.json`.
+- **Giọng đọc:** Quang Sơn ghi sẵn (email mẫu miền Trung) và 4 giọng Zalo AI (nữ/nam miền Nam, nữ/nam miền Bắc) cho mọi email.
+- **Xuất MP3, gửi Zalo:** nút Tải MP3, Gửi qua Zalo (bảng chia sẻ của điện thoại), Copy link nghe trực tiếp (`nghe.html`).
+- **Worker:** `worker/` giữ API key Zalo AI và lưu MP3. Cách dựng: [worker/HUONG-DAN.md](worker/HUONG-DAN.md).
+
+Lỗi mới (không sửa, theo đúng truyền thống):
+
+| # | Mô tả | Trạng thái |
+|---|---|---|
+| 007 | Miền Nam: "Kết quả" thành "Kết trái" | Không sửa. Kết quả nào rồi cũng ra trái |
+| 008 | Miền Bắc: "bố mẹ" thành "thầy u", "mỗi" thành "nhõn" | Không sửa. Đúng giọng quê hơn bản gốc |
+| 009 | Miền Tây: "Về việc…" thành "Dìa việc…" | Đang theo dõi. Nhân viên đã dìa |
+
 ## Tổng quan
 
 Mỗi năm, hàng nghìn email cho nghỉ việc vẫn được gửi bằng giọng phổ thông. Nhân viên đọc tin xấu bằng một giọng xa lạ, và cảm thấy mình bị đối xử xa lạ.
