@@ -92,7 +92,7 @@ h1 { margin: 0; font-size: clamp(1.3rem, 5vw, 1.7rem); line-height: 1.2; text-wr
     const n = list.length, frac = (idx + (audio.duration ? audio.currentTime / audio.duration : 0)) / n;
     $("fill").style.width = `${(frac * 100).toFixed(1)}%`;
     $("cur").textContent = n > 1 ? `Đoạn ${idx + 1}/${n}` : fmt(audio.currentTime);
-    if (n === 1) $("dur").textContent = fmt(audio.duration);
+    $("dur").textContent = n === 1 ? fmt(audio.duration) : "Đang phát";
   });
   audio.addEventListener("ended", () => {
     if (idx + 1 < list.length) { load(idx + 1); audio.play(); } else { $("ic").innerHTML = PLAY; load(0); $("fill").style.width = "100%"; }
